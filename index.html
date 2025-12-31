@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T.I.D. | Temporal Intelligence Directorate</title>
+    <style>
+        /* --- CORE VARIABLES --- */
+        :root {
+            --bg-color: #020c0e; /* Updated to Deep Cyan/Black */
+            --terminal-green: #33ff00; /* Classic terminal */
+            --agency-blue: #00f3ff;   /* Sci-fi holographic */
+            --alert-red: #ff3333;
+            --text-dim: #4a5568;
+            --font-display: 'Courier New', Courier, monospace;
+            --font-ui: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* --- RESET & BASE STYLES --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--agency-blue);
+            font-family: var(--font-display);
+            height: 100vh;
+            overflow: hidden; /* Prevents scrollbars from scanlines */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* --- CRT SCANLINE & VIGNETTE EFFECTS --- */
+        .scanlines {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.2) 50%,
+                rgba(0,0,0,0.2)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 10;
+            animation: scrollLines 10s linear infinite;
+        }
+
+        .glow-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            box-shadow: inset 0 0 100px rgba(0,0,0,0.9);
+            pointer-events: none;
+            z-index: 11;
+        }
+
+        @keyframes scrollLines {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 4px; }
+        }
+
+        /* --- LAYOUT CONTAINER --- */
+        .container {
+            width: 90%;
+            max-width: 800px;
+            z-index: 5;
+            text-align: center;
+            padding: 20px;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            background: rgba(0, 20, 30, 0.6);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.1);
+        }
+
+        /* --- HEADER --- */
+        header {
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--text-dim);
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            font-family: var(--font-ui);
+            font-weight: 300;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            font-size: 2.5rem;
+            text-shadow: 0 0 10px var(--agency-blue);
+            margin-bottom: 10px;
+        }
+
+        /* --- LOGO STYLES --- */
+        .agency-logo {
+            max-width: 180px;
+            height: auto;
+            margin-bottom: 15px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            
+            /* REMOVED: Background, padding, and border for seamless integration */
+            
+            /* Holographic Properties */
+            opacity: 0.9;
+            /* REMOVED: box-shadow (rectangular glow) */
+            
+            animation: holo-flicker 5s infinite;
+        }
+
+        /* Holographic Glitch Animation */
+        @keyframes holo-flicker {
+            0% { 
+                opacity: 0.9; 
+                filter: drop-shadow(0 0 8px var(--agency-blue)) brightness(1);
+            }
+            50% { 
+                opacity: 0.85; 
+                filter: drop-shadow(0 0 10px var(--agency-blue)) brightness(1.1);
+            }
+            52% { 
+                opacity: 0.6; 
+                filter: drop-shadow(0 0 20px var(--agency-blue)) hue-rotate(30deg) brightness(1.5);
+                transform: skewX(-2deg);
+            }
+            53% { 
+                opacity: 0.9; 
+                filter: drop-shadow(0 0 8px var(--agency-blue)) brightness(1);
+                transform: skewX(0deg);
+            }
+            95% { 
+                opacity: 0.9; 
+                filter: drop-shadow(0 0 8px var(--agency-blue));
+            }
+            96% { 
+                opacity: 0.5; 
+                transform: skewX(2deg);
+            }
+            97% { 
+                opacity: 0.9; 
+                transform: skewX(0deg);
+            }
+            100% { 
+                opacity: 0.9; 
+                filter: drop-shadow(0 0 8px var(--agency-blue)) brightness(1);
+            }
+        }
+
+        .tagline {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- TERMINAL INPUT SECTION --- */
+        .terminal-interface {
+            margin-bottom: 40px;
+        }
+
+        .input-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        input[type="text"] {
+            background: rgba(0,0,0,0.8);
+            border: 1px solid var(--agency-blue);
+            color: var(--agency-blue);
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            padding: 10px 15px;
+            width: 250px;
+            text-transform: uppercase;
+            outline: none;
+            box-shadow: 0 0 5px var(--agency-blue);
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            background: rgba(0, 40, 50, 0.8);
+            box-shadow: 0 0 15px var(--agency-blue);
+        }
+
+        button {
+            background: transparent;
+            border: 1px solid var(--agency-blue);
+            color: var(--agency-blue);
+            font-family: var(--font-ui);
+            font-size: 1rem;
+            padding: 10px 25px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: var(--agency-blue);
+            color: #000;
+            box-shadow: 0 0 15px var(--agency-blue);
+        }
+
+        /* --- OUTPUT DISPLAY (The "Screen") --- */
+        .output-screen {
+            min-height: 150px;
+            background: rgba(0,0,0,0.6);
+            border: 1px dashed var(--text-dim);
+            padding: 20px;
+            text-align: left;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cursor::after {
+            content: '█';
+            animation: blink 1s step-end infinite;
+            color: var(--agency-blue);
+            margin-left: 5px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .error-msg { color: var(--alert-red); text-shadow: 0 0 5px var(--alert-red); }
+        .success-msg { color: var(--agency-blue); text-shadow: 0 0 5px var(--agency-blue); }
+
+        /* --- LORE & FOOTER --- */
+        .lore-section {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            margin-bottom: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #1a1a1a;
+            padding-top: 10px;
+            text-transform: uppercase;
+        }
+
+        /* --- MOBILE ADJUSTMENTS --- */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .container { width: 95%; padding: 10px; }
+            input[type="text"] { width: 100%; margin-bottom: 10px; }
+            footer { flex-direction: column; gap: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- VISUAL EFFECTS -->
+    <div class="scanlines"></div>
+    <div class="glow-overlay"></div>
+
+    <div class="container">
+        <header>
+            <img src="https://i.ibb.co/whRZjQZb/Gemini-Generated-Image-kz0uvikz0uvikz0u-2.png" alt="T.I.D. Logo" class="agency-logo">
+            <div class="tagline">Observation Across Timelines</div>
+        </header>
+
+        <main class="terminal-interface">
+            <div class="input-group">
+                <input type="text" id="dossier-input" placeholder="Enter Code" maxlength="4" autocomplete="off">
+                <button id="access-btn">Access File</button>
+            </div>
+
+            <div class="output-screen" id="display-area">
+                <span id="typewriter-text">Awaiting input... terminal status: active.</span><span class="cursor"></span>
+            </div>
+        </main>
+
+        <section class="lore-section">
+            <p><strong>WARNING:</strong> You are accessing the Temporal Intelligence Directorate secure node. This database monitors probability anomalies and timeline coherence. Unauthorized access will result in immediate temporal displacement.</p>
+        </section>
+
+        <footer>
+            <span>TIMELINE: STABLE (ALPHA-9)</span>
+            <span>ANOMALIES: UNDER REVIEW</span>
+            <span>Auth: RESTRICTED</span>
+        </footer>
+    </div>
+
+    <script>
+        // --- CONFIGURATION ---
+        const inputField = document.getElementById('dossier-input');
+        const accessBtn = document.getElementById('access-btn');
+        const displayArea = document.getElementById('typewriter-text');
+        
+        // --- DATABASE ---
+        // Add new codes and clues here
+        const database = {
+            '6511': {
+                type: 'success',
+                text: "> ACCESS GRANTED.\n> RETRIEVING ARCHIVE 6511...\n\n\"Subject was last seen entering the subway terminal at 0200 hours, carrying the Artifact. Local interference suggests a Class-3 paradox event occurred shortly after. The timeline has not yet corrected itself.\""
+            },
+            '7168': {
+                type: 'success',
+                text: "> ACCESS GRANTED.\n> RETRIEVING ARCHIVE 7168...\n\n\"Field Report: The key is not physical. It is an acoustic frequency. Look for the pattern in the radio static broadcast on Channel 4. Do not trust the broadcast from the future.\""
+            },
+            '9717': {
+                type: 'success',
+                text: "> ACCESS GRANTED.\n> RETRIEVING ARCHIVE 9717...\n\n\"ALERT: Anomaly detected in Sector 7. The bridge that shouldn't exist has reappeared. Agents are advised to observe from a distance. Do not cross.\""
+            }
+        };
+
+        const errorResponse = {
+            type: 'error',
+            text: "> SEARCHING...\n> ERROR: No record found in this timeline.\n> CHECK IDENTIFIER AND RETRY."
+        };
+
+        // --- TYPING EFFECT ENGINE ---
+        let typingTimeout;
+
+        function typeWriter(text, type) {
+            // Clear existing text and timeout
+            displayArea.innerHTML = '';
+            displayArea.className = type === 'error' ? 'error-msg' : 'success-msg';
+            clearTimeout(typingTimeout);
+
+            let i = 0;
+            const speed = 30; // Milliseconds per character
+
+            function type() {
+                if (i < text.length) {
+                    // Handle newlines for formatting
+                    if (text.charAt(i) === '\n') {
+                        displayArea.innerHTML += '<br>';
+                    } else {
+                        displayArea.innerHTML += text.charAt(i);
+                    }
+                    i++;
+                    typingTimeout = setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // --- CORE LOGIC ---
+        function handleInput() {
+            const code = inputField.value.trim();
+            
+            if (code.length === 0) return;
+
+            // Play a subtle sound effect logic could go here if audio was requested
+
+            if (database.hasOwnProperty(code)) {
+                typeWriter(database[code].text, database[code].type);
+            } else {
+                typeWriter(errorResponse.text, errorResponse.type);
+            }
+
+            // Clear input for next attempt
+            inputField.value = '';
+        }
+
+        // --- EVENT LISTENERS ---
+        accessBtn.addEventListener('click', handleInput);
+
+        inputField.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                handleInput();
+            }
+        });
+
+        // Initialize focus
+        window.onload = () => {
+            inputField.focus();
+        };
+
+    </script>
+</body>
+</html>
