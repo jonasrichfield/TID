@@ -7,9 +7,9 @@
     <style>
         /* --- CORE VARIABLES --- */
         :root {
-            --bg-color: #020c0e; /* Updated to Deep Cyan/Black */
-            --terminal-green: #33ff00; /* Classic terminal */
-            --agency-blue: #00f3ff;   /* Sci-fi holographic */
+            --bg-color: #020c0e; /* Deep Cyan/Black */
+            --terminal-green: #33ff00;
+            --agency-blue: #00f3ff;
             --alert-red: #ff3333;
             --text-dim: #4a5568;
             --font-display: 'Courier New', Courier, monospace;
@@ -24,7 +24,7 @@
             color: var(--agency-blue);
             font-family: var(--font-display);
             height: 100vh;
-            overflow: hidden; /* Prevents scrollbars from scanlines */
+            overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -32,7 +32,7 @@
             position: relative;
         }
 
-        /* --- CRT SCANLINE & VIGNETTE EFFECTS --- */
+        /* --- VISUAL FX --- */
         .scanlines {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -62,37 +62,21 @@
             100% { background-position: 0 4px; }
         }
 
-        /* --- LAYOUT CONTAINER --- */
+        /* --- CONTAINER --- */
         .container {
             width: 90%;
             max-width: 800px;
             z-index: 5;
             text-align: center;
             padding: 20px;
-            border: 1px solid rgba(0, 243, 255, 0.2);
-            background: rgba(0, 20, 30, 0.6);
-            backdrop-filter: blur(5px);
-            box-shadow: 0 0 20px rgba(0, 243, 255, 0.1);
+            /* Removed glassmorphism borders for a cleaner holographic feel */
         }
 
-        /* --- HEADER --- */
+        /* --- HEADER & LOGO --- */
         header {
-            margin-bottom: 40px;
-            border-bottom: 1px solid var(--text-dim);
-            padding-bottom: 20px;
+            margin-bottom: 30px;
         }
 
-        h1 {
-            font-family: var(--font-ui);
-            font-weight: 300;
-            letter-spacing: 8px;
-            text-transform: uppercase;
-            font-size: 2.5rem;
-            text-shadow: 0 0 10px var(--agency-blue);
-            margin-bottom: 10px;
-        }
-
-        /* --- LOGO STYLES --- */
         .agency-logo {
             max-width: 180px;
             height: auto;
@@ -100,52 +84,20 @@
             display: block;
             margin-left: auto;
             margin-right: auto;
-            
-            /* REMOVED: Background, padding, and border for seamless integration */
-            
-            /* Holographic Properties */
+            /* Holographic floating effect */
             opacity: 0.9;
-            /* REMOVED: box-shadow (rectangular glow) */
-            
             animation: holo-flicker 5s infinite;
         }
 
-        /* Holographic Glitch Animation */
         @keyframes holo-flicker {
-            0% { 
-                opacity: 0.9; 
-                filter: drop-shadow(0 0 8px var(--agency-blue)) brightness(1);
-            }
-            50% { 
-                opacity: 0.85; 
-                filter: drop-shadow(0 0 10px var(--agency-blue)) brightness(1.1);
-            }
-            52% { 
-                opacity: 0.6; 
-                filter: drop-shadow(0 0 20px var(--agency-blue)) hue-rotate(30deg) brightness(1.5);
-                transform: skewX(-2deg);
-            }
-            53% { 
-                opacity: 0.9; 
-                filter: drop-shadow(0 0 8px var(--agency-blue)) brightness(1);
-                transform: skewX(0deg);
-            }
-            95% { 
-                opacity: 0.9; 
-                filter: drop-shadow(0 0 8px var(--agency-blue));
-            }
-            96% { 
-                opacity: 0.5; 
-                transform: skewX(2deg);
-            }
-            97% { 
-                opacity: 0.9; 
-                transform: skewX(0deg);
-            }
-            100% { 
-                opacity: 0.9; 
-                filter: drop-shadow(0 0 8px var(--agency-blue)) brightness(1);
-            }
+            0% { opacity: 0.9; filter: drop-shadow(0 0 8px var(--agency-blue)) brightness(1); }
+            50% { opacity: 0.85; filter: drop-shadow(0 0 10px var(--agency-blue)) brightness(1.1); }
+            52% { opacity: 0.6; filter: drop-shadow(0 0 20px var(--agency-blue)) hue-rotate(30deg) brightness(1.5); transform: skewX(-2deg); }
+            53% { opacity: 0.9; filter: drop-shadow(0 0 8px var(--agency-blue)) brightness(1); transform: skewX(0deg); }
+            95% { opacity: 0.9; filter: drop-shadow(0 0 8px var(--agency-blue)); }
+            96% { opacity: 0.5; transform: skewX(2deg); }
+            97% { opacity: 0.9; transform: skewX(0deg); }
+            100% { opacity: 0.9; filter: drop-shadow(0 0 8px var(--agency-blue)) brightness(1); }
         }
 
         .tagline {
@@ -155,11 +107,7 @@
             text-transform: uppercase;
         }
 
-        /* --- TERMINAL INPUT SECTION --- */
-        .terminal-interface {
-            margin-bottom: 40px;
-        }
-
+        /* --- TERMINAL INPUT --- */
         .input-group {
             display: flex;
             justify-content: center;
@@ -173,13 +121,12 @@
             border: 1px solid var(--agency-blue);
             color: var(--agency-blue);
             font-family: var(--font-display);
-            font-size: 1.5rem;
+            font-size: 1.2rem;
             padding: 10px 15px;
             width: 250px;
             text-transform: uppercase;
             outline: none;
             box-shadow: 0 0 5px var(--agency-blue);
-            transition: all 0.3s ease;
         }
 
         input[type="text"]:focus {
@@ -207,19 +154,26 @@
             box-shadow: 0 0 15px var(--agency-blue);
         }
 
-        /* --- OUTPUT DISPLAY (The "Screen") --- */
+        /* --- OUTPUT SCREEN --- */
         .output-screen {
-            min-height: 150px;
+            min-height: 200px;
+            max-height: 60vh;
+            overflow-y: auto;
             background: rgba(0,0,0,0.6);
             border: 1px dashed var(--text-dim);
             padding: 20px;
             text-align: left;
-            font-size: 1.1rem;
-            line-height: 1.6;
+            font-size: 1rem;
+            line-height: 1.5;
             color: #fff;
             position: relative;
-            overflow: hidden;
+            margin-bottom: 20px;
         }
+
+        /* Scrollbar styling for webkit */
+        .output-screen::-webkit-scrollbar { width: 8px; }
+        .output-screen::-webkit-scrollbar-track { background: #000; }
+        .output-screen::-webkit-scrollbar-thumb { background: var(--text-dim); }
 
         .cursor::after {
             content: '█';
@@ -228,27 +182,43 @@
             margin-left: 5px;
         }
 
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
         .error-msg { color: var(--alert-red); text-shadow: 0 0 5px var(--alert-red); }
         .success-msg { color: var(--agency-blue); text-shadow: 0 0 5px var(--agency-blue); }
 
-        /* --- LORE & FOOTER --- */
-        .lore-section {
-            font-size: 0.8rem;
-            color: var(--text-dim);
-            margin-bottom: 20px;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-            line-height: 1.5;
+        /* Media inside terminal */
+        .terminal-image {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid var(--agency-blue);
+            margin-top: 15px;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+            display: block;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+        
+        .terminal-link {
+            color: #fff;
+            background: var(--alert-red);
+            padding: 5px 10px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 10px;
+            animation: fadeIn 1s forwards;
+        }
+        
+        .terminal-link:hover {
+            background: #fff;
+            color: #000;
         }
 
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        /* --- FOOTER --- */
         footer {
-            margin-top: 30px;
             font-size: 0.7rem;
             color: var(--text-dim);
             display: flex;
@@ -258,9 +228,7 @@
             text-transform: uppercase;
         }
 
-        /* --- MOBILE ADJUSTMENTS --- */
         @media (max-width: 600px) {
-            h1 { font-size: 1.8rem; }
             .container { width: 95%; padding: 10px; }
             input[type="text"] { width: 100%; margin-bottom: 10px; }
             footer { flex-direction: column; gap: 5px; }
@@ -269,7 +237,6 @@
 </head>
 <body>
 
-    <!-- VISUAL EFFECTS -->
     <div class="scanlines"></div>
     <div class="glow-overlay"></div>
 
@@ -281,18 +248,14 @@
 
         <main class="terminal-interface">
             <div class="input-group">
-                <input type="text" id="dossier-input" placeholder="Enter Code" maxlength="4" autocomplete="off">
-                <button id="access-btn">Access File</button>
+                <input type="text" id="dossier-input" placeholder="Enter Code" autocomplete="off">
+                <button id="access-btn">Access</button>
             </div>
 
             <div class="output-screen" id="display-area">
                 <span id="typewriter-text">Awaiting input... terminal status: active.</span><span class="cursor"></span>
             </div>
         </main>
-
-        <section class="lore-section">
-            <p><strong>WARNING:</strong> You are accessing the Temporal Intelligence Directorate secure node. This database monitors probability anomalies and timeline coherence. Unauthorized access will result in immediate temporal displacement.</p>
-        </section>
 
         <footer>
             <span>TIMELINE: STABLE (ALPHA-9)</span>
@@ -302,25 +265,44 @@
     </div>
 
     <script>
-        // --- CONFIGURATION ---
+        // --- DOM ELEMENTS ---
         const inputField = document.getElementById('dossier-input');
         const accessBtn = document.getElementById('access-btn');
         const displayArea = document.getElementById('typewriter-text');
         
         // --- DATABASE ---
-        // Add new codes and clues here
+        // Note: Keys must be UPPERCASE for matching logic
         const database = {
+            '716': {
+                type: 'success',
+                text: "> FILE UNLOCKED\n> TIMELINE SNAPSHOT // CONFIRMED\n\nTemporal Cross-Reference 716 validated.\nThis image corresponds to a transitional moment:\na Subject between locations, between decisions, between versions of self.\n\nObservation:\nThe suitcase appears unremarkable.\nIt is not.\n\nAnalyst Note:\nObjects used during movement often carry residual intent.\nTravel leaves data behind.\nProceed carefully.",
+                image: "https://i.ibb.co/YFDLD30r/IMG-0053.jpg"
+            },
             '6511': {
                 type: 'success',
-                text: "> ACCESS GRANTED.\n> RETRIEVING ARCHIVE 6511...\n\n\"Subject was last seen entering the subway terminal at 0200 hours, carrying the Artifact. Local interference suggests a Class-3 paradox event occurred shortly after. The timeline has not yet corrected itself.\""
+                text: "> ARTIFACT LOCATION IDENTIFIED\n> ARTIFACT 6511 // STATUS: UNRETRIEVED\n\nArtifact 6511 persists across multiple Brazil-adjacent realities.\nIt is associated with leisure, joy, and a version of the Subject who is… relaxed.\n\nCurrent Reality Scan indicates Artifact 6511 is near but not visible from the front.\n\nInstruction:\nReorient yourself.\nCheck the back of the environment.\n\nReminder:\nSouvenirs are never \"just souvenirs.\""
             },
-            '7168': {
+            'FOUR FOUR FOUR': {
+                type: 'alert', // Custom style hint
+                text: "> CODE: FOUR FOUR FOUR\n> SYSTEM RESPONSE: CLEARANCE ACCEPTED\n> ANALYST REVIEW: COMPLETE\n\nSubject demonstrates high cognitive function. You are very smart.\n\nHowever...\nPredictive algorithms anticipated this input with 99.8% accuracy.\nSometimes the obvious choice is the right one.\n\nUnlock Contents: TEMPORAL CELEBRATION PROTOCOL",
+                link: { url: "https://youtu.be/UM353tx8T9E", label: "▶️ [INITIATE BIRTHDAY SEQUENCE]" } 
+            },
+            '444': { // Alias for ease of use
+                type: 'alert',
+                text: "> CODE: 444\n> SYSTEM RESPONSE: CLEARANCE ACCEPTED\n> ANALYST REVIEW: COMPLETE\n\nSubject demonstrates high cognitive function. You are very smart.\n\nHowever...\nPredictive algorithms anticipated this input with 99.8% accuracy.\nSometimes the obvious choice is the right one.\n\nUnlock Contents: TEMPORAL CELEBRATION PROTOCOL",
+                link: { url: "https://youtu.be/UM353tx8T9E", label: "▶️ [INITIATE BIRTHDAY SEQUENCE]" }
+            },
+            'SHOES': {
                 type: 'success',
-                text: "> ACCESS GRANTED.\n> RETRIEVING ARCHIVE 7168...\n\n\"Field Report: The key is not physical. It is an acoustic frequency. Look for the pattern in the radio static broadcast on Channel 4. Do not trust the broadcast from the future.\""
+                text: "> CODE: SHOES\n> SYSTEM RESPONSE: SYMBOLIC ANCHOR TRACE ACTIVE\n> ARTIFACT CLASS: NON-THREATENING / HIGHLY DRAMATIC\n\nKeyword \"SHOES\" has been flagged repeatedly across timelines.\nAnalysis suggests the Subject associates SHOES with:\nconfidence, rhythm, luck, and inexplicable success.\n\nEnvironmental Cue:\nThe artifact you are seeking is not footwear.\nIt is adjacent to a story about friendship, loyalty, and toys that refuse to stay where they belong.\n\nHint:\nSome boxes contain more than movies."
+            },
+            '130725': {
+                type: 'success',
+                text: "> MASTER ACCESS CONFIRMED\n> SECURE CONTAINER AUTHORIZATION GRANTED\n\nThis sequence matches a fixed point in the Subject’s timeline.\nA date of origin.\nA reason for celebration.\n\nInstruction:\nEnter this code into the physical safe.\n\nWarning:\nContents may induce joy, nostalgia, and sugar-related happiness.\n\nStatus:\nThis action concludes the current operation.\n🎉 CASE NEARING CLOSURE"
             },
             '9717': {
-                type: 'success',
-                text: "> ACCESS GRANTED.\n> RETRIEVING ARCHIVE 9717...\n\n\"ALERT: Anomaly detected in Sector 7. The bridge that shouldn't exist has reappeared. Agents are advised to observe from a distance. Do not cross.\""
+                type: 'error', // Styled red but with info
+                text: "> REDIRECTION NOTICE\n> ARTIFACT 9717 // MISAPPLIED QUERY\n\nArtifact 9717 has already been analyzed.\nIt contains no code.\nIf you are attempting to unlock something meaningful,\nyou are focusing on the wrong number.\n\nCross-Reference Suggestion:\nReview Artifact 9717’s behavioral keyword.\n\nHint (Unredacted):\nYou’re not supposed to enter the shoes.\nYou’re supposed to enter SHOES."
             }
         };
 
@@ -329,52 +311,91 @@
             text: "> SEARCHING...\n> ERROR: No record found in this timeline.\n> CHECK IDENTIFIER AND RETRY."
         };
 
-        // --- TYPING EFFECT ENGINE ---
+        // --- TYPING ENGINE ---
         let typingTimeout;
 
-        function typeWriter(text, type) {
-            // Clear existing text and timeout
+        function typeWriter(contentObj) {
+            const text = contentObj.text;
+            const type = contentObj.type; // Identifier 'type'
+            const imageSrc = contentObj.image;
+            const linkData = contentObj.link;
+
+            // Reset Display
             displayArea.innerHTML = '';
-            displayArea.className = type === 'error' ? 'error-msg' : 'success-msg';
+            
+            // Set Color Class
+            displayArea.className = 'output-screen'; // reset
+            if (type === 'error') displayArea.classList.add('error-msg');
+            else if (type === 'success') displayArea.classList.add('success-msg');
+            else displayArea.style.color = '#ff9900'; // Special Alert Color
+
             clearTimeout(typingTimeout);
 
             let i = 0;
-            const speed = 30; // Milliseconds per character
+            const speed = 25; // Speed of typing
 
-            function type() {
+            // Renamed internal function from 'type' to 'typeNextChar' to avoid conflict
+            function typeNextChar() {
                 if (i < text.length) {
-                    // Handle newlines for formatting
-                    if (text.charAt(i) === '\n') {
+                    const char = text.charAt(i);
+                    if (char === '\n') {
                         displayArea.innerHTML += '<br>';
                     } else {
-                        displayArea.innerHTML += text.charAt(i);
+                        displayArea.innerHTML += char;
                     }
                     i++;
-                    typingTimeout = setTimeout(type, speed);
+                    // Auto-scroll to bottom while typing
+                    displayArea.scrollTop = displayArea.scrollHeight;
+                    typingTimeout = setTimeout(typeNextChar, speed);
+                } else {
+                    // --- TYPING COMPLETE: RENDER RICH MEDIA ---
+                    
+                    if (imageSrc) {
+                        const img = document.createElement('img');
+                        img.src = imageSrc;
+                        img.className = 'terminal-image';
+                        displayArea.appendChild(img);
+                        // Scroll to show image
+                        setTimeout(() => { displayArea.scrollTop = displayArea.scrollHeight; }, 100);
+                    }
+
+                    if (linkData) {
+                        const br = document.createElement('br');
+                        const a = document.createElement('a');
+                        a.href = linkData.url;
+                        a.innerText = linkData.label;
+                        a.className = 'terminal-link';
+                        a.target = "_blank"; // Open in new tab
+                        
+                        displayArea.appendChild(document.createElement('br')); // spacing
+                        displayArea.appendChild(a);
+                        // Scroll to show link
+                        setTimeout(() => { displayArea.scrollTop = displayArea.scrollHeight; }, 100);
+                    }
                 }
             }
-            type();
+            typeNextChar();
         }
 
-        // --- CORE LOGIC ---
+        // --- INPUT HANDLING ---
         function handleInput() {
-            const code = inputField.value.trim();
+            // Normalize input: Trim whitespace and convert to Uppercase
+            const rawInput = inputField.value.trim();
+            const code = rawInput.toUpperCase();
             
-            if (code.length === 0) return;
-
-            // Play a subtle sound effect logic could go here if audio was requested
+            if (rawInput.length === 0) return;
 
             if (database.hasOwnProperty(code)) {
-                typeWriter(database[code].text, database[code].type);
+                typeWriter(database[code]);
             } else {
-                typeWriter(errorResponse.text, errorResponse.type);
+                typeWriter({ text: errorResponse.text, type: 'error' });
             }
 
             // Clear input for next attempt
             inputField.value = '';
         }
 
-        // --- EVENT LISTENERS ---
+        // --- LISTENERS ---
         accessBtn.addEventListener('click', handleInput);
 
         inputField.addEventListener('keypress', function (e) {
